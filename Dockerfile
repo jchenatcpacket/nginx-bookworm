@@ -1,11 +1,11 @@
 FROM debian:bookworm-slim
 
-ENV NGINX_VERSION   1.30.4
-ENV NJS_VERSION     1.0.0
-ENV NJS_RELEASE     1~bookworm
-ENV ACME_VERSION    0.4.1
-ENV PKG_RELEASE     1~bookworm
-ENV DYNPKG_RELEASE  1~bookworm
+ENV NGINX_VERSION=1.30.4
+ENV NJS_VERSION=1.0.0
+ENV NJS_RELEASE=1~bookworm
+ENV ACME_VERSION=0.4.1
+ENV PKG_RELEASE=1~bookworm
+ENV DYNPKG_RELEASE=1~bookworm
 
 RUN set -x \
 # create nginx user/group first, to be consistent throughout docker variants
@@ -43,7 +43,7 @@ RUN set -x \
     && case "$dpkgArch" in \
         amd64|arm64) \
 # arches officialy built by upstream
-            echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ bookworm nginx" >> /etc/apt/sources.list.d/nginx.list \
+            echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ bookworm nginx" >> /etc/apt/sources.list.d/nginx.list \
             && apt-get update \
             ;; \
         *) \
