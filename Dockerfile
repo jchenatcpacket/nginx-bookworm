@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
 
-ENV NGINX_VERSION   1.31.3
+ENV NGINX_VERSION   1.30.4
 ENV NJS_VERSION     1.0.0
 ENV NJS_RELEASE     1~bookworm
 ENV ACME_VERSION    0.4.1
